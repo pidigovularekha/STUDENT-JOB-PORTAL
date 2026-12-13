@@ -1,0 +1,2252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusHire — Student Job Portal</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-accent-soft: #eef2ff;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --text-inverse: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-light: #e0e7ff;
+      --secondary: #0ea5e9;
+      --secondary-light: #e0f2fe;
+      --success: #10b981;
+      --success-bg: #ecfdf5;
+      --success-text: #065f46;
+      --warning: #f59e0b;
+      --warning-bg: #fffbeb;
+      --warning-text: #92400e;
+      --danger: #ef4444;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-xl: 20px;
+      --radius-full: 9999px;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 18px 36px -6px rgba(15, 23, 42, 0.12), 0 6px 12px -4px rgba(15, 23, 42, 0.05);
+      --container-max: 1200px;
+      --navbar-height: 72px;
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Inter, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { line-height: 1.25; color: var(--text-primary); font-weight: 700; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    button { cursor: pointer; }
+    ul { list-style: none; }
+
+    .app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+    .main-content { flex: 1; }
+    .container { width: 100%; max-width: var(--container-max); margin: 0 auto; padding: 0 1.25rem; }
+    .section { padding: 3.75rem 0; }
+
+    /* Navbar */
+    .navbar {
+      position: sticky; top: 0; z-index: 900; height: var(--navbar-height);
+      background-color: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .navbar-inner {
+      height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .navbar-brand {
+      display: flex; align-items: center; gap: 0.65rem; font-weight: 800; font-size: 1.25rem;
+      background: none; border: none; color: var(--text-primary);
+    }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 1rem;
+      box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    }
+    .navbar-links { display: flex; align-items: center; gap: 0.25rem; }
+    .nav-link {
+      padding: 0.48rem 0.85rem; border-radius: var(--radius-md); font-weight: 500;
+      font-size: 0.92rem; color: var(--text-secondary); background: none; border: none;
+      transition: all var(--transition);
+    }
+    .nav-link:hover { color: var(--text-primary); background-color: var(--bg-subtle); }
+    .nav-link.active { color: var(--primary); background-color: var(--bg-accent-soft); font-weight: 600; }
+    .navbar-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .user-pill {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.35rem 0.75rem 0.35rem 0.4rem; border-radius: var(--radius-full);
+      background-color: var(--bg-subtle); border: 1px solid var(--border);
+      font-size: 0.85rem; font-weight: 600; color: var(--text-primary);
+    }
+    .user-avatar {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--primary); color: #fff;
+      display: grid; place-items: center; font-size: 0.75rem; font-weight: 700;
+    }
+    .mobile-menu-btn {
+      display: none; background: none; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 0.45rem 0.65rem; font-size: 1.1rem;
+    }
+    .mobile-drawer {
+      display: flex; flex-direction: column; gap: 0.45rem; position: absolute;
+      top: var(--navbar-height); left: 0; right: 0; background-color: var(--bg-surface);
+      border-bottom: 1px solid var(--border); padding: 1rem 1.25rem 1.25rem;
+      box-shadow: var(--shadow-md); z-index: 950;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      padding: 0.62rem 1.15rem; border-radius: var(--radius-md); font-weight: 600;
+      font-size: 0.92rem; border: 1px solid transparent; transition: all var(--transition);
+      white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-primary { background-color: var(--primary); color: var(--text-inverse); }
+    .btn-primary:hover:not(:disabled) { background-color: var(--primary-hover); box-shadow: 0 4px 12px rgba(79,70,229,0.25); }
+    .btn-secondary { background-color: var(--bg-surface); color: var(--text-primary); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--bg-subtle); }
+    .btn-ghost { background-color: transparent; color: var(--text-secondary); }
+    .btn-ghost:hover:not(:disabled) { background-color: var(--bg-subtle); color: var(--text-primary); }
+    .btn-danger { background-color: var(--danger-bg); color: var(--danger-text); border-color: #fecaca; }
+    .btn-danger:hover:not(:disabled) { background-color: #fee2e2; }
+    .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.82rem; }
+    .btn-lg { padding: 0.82rem 1.5rem; font-size: 1rem; }
+
+    /* Cards & Badges */
+    .card {
+      background-color: var(--bg-surface); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); box-shadow: var(--shadow-xs); padding: 1.5rem;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: #c7d2fe; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 0.3rem;
+      padding: 0.24rem 0.65rem; border-radius: var(--radius-full);
+      font-size: 0.75rem; font-weight: 600;
+    }
+    .badge-primary { background-color: var(--primary-light); color: var(--primary-hover); }
+    .badge-info { background-color: var(--secondary-light); color: #0369a1; }
+    .badge-success { background-color: var(--success-bg); color: var(--success-text); }
+    .badge-warning { background-color: var(--warning-bg); color: var(--warning-text); }
+    .badge-danger { background-color: var(--danger-bg); color: var(--danger-text); }
+    .badge-neutral { background-color: var(--bg-subtle); color: var(--text-secondary); }
+
+    /* Forms */
+    .form-group { display: flex; flex-direction: column; gap: 0.38rem; margin-bottom: 1rem; }
+    .form-label { font-size: 0.86rem; font-weight: 600; color: var(--text-primary); }
+    .form-control {
+      width: 100%; padding: 0.62rem 0.88rem; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md); background-color: var(--bg-surface);
+      color: var(--text-primary); font-size: 0.94rem; transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+    textarea.form-control { resize: vertical; min-height: 95px; }
+    .form-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .form-error {
+      color: var(--danger-text); background-color: var(--danger-bg); border: 1px solid #fecaca;
+      padding: 0.72rem 0.92rem; border-radius: var(--radius-md); font-size: 0.88rem; margin-bottom: 1rem;
+    }
+    .form-success {
+      color: var(--success-text); background-color: var(--success-bg); border: 1px solid #a7f3d0;
+      padding: 0.72rem 0.92rem; border-radius: var(--radius-md); font-size: 0.88rem; margin-bottom: 1rem;
+    }
+
+    /* Page Header */
+    .page-header {
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 60%, #e0f2fe 100%);
+      border-bottom: 1px solid var(--border); padding: 2.25rem 0;
+    }
+    .page-header h1 { font-size: clamp(1.65rem, 3vw, 2.2rem); margin-bottom: 0.35rem; }
+    .page-header p { color: var(--text-secondary); max-width: 680px; }
+
+    /* Hero */
+    .hero {
+      background: radial-gradient(circle at top right, #e0e7ff 0%, #f8fafc 48%, #e0f2fe 100%);
+      padding: 4rem 0 3.5rem; border-bottom: 1px solid var(--border);
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 2.5rem; align-items: center; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.34rem 0.85rem;
+      border-radius: var(--radius-full); background-color: var(--bg-surface); border: 1px solid var(--border);
+      font-size: 0.82rem; font-weight: 600; color: var(--primary); margin-bottom: 1.1rem;
+    }
+    .hero-title { font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 1rem; }
+    .hero-title span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-subtitle { font-size: 1.06rem; color: var(--text-secondary); margin-bottom: 1.5rem; max-width: 560px; }
+    .hero-search {
+      display: flex; align-items: center; gap: 0.5rem; background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong); border-radius: var(--radius-lg); padding: 0.42rem;
+      box-shadow: var(--shadow-md); max-width: 560px;
+    }
+    .hero-search input {
+      flex: 1; border: none; outline: none; background: transparent; padding: 0.45rem 0.75rem;
+      font-size: 0.95rem;
+    }
+    .hero-stat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.9rem; }
+    .hero-stat-box { background-color: var(--bg-subtle); border-radius: var(--radius-md); padding: 0.95rem; }
+    .hero-stat-box strong { display: block; font-size: 1.5rem; color: var(--primary); }
+    .hero-stat-box span { font-size: 0.82rem; color: var(--text-secondary); }
+
+    /* Grids */
+    .section-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 1rem; margin-bottom: 1.75rem; flex-wrap: wrap;
+    }
+    .section-header h2 { font-size: 1.75rem; margin-bottom: 0.3rem; }
+    .section-header p { color: var(--text-secondary); }
+    .jobs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+    .about-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2rem; align-items: start; }
+
+    /* Job Card */
+    .job-card { display: flex; flex-direction: column; justify-content: space-between; gap: 0.95rem; height: 100%; }
+    .job-card-company-row { display: flex; align-items: center; gap: 0.8rem; }
+    .company-badge {
+      width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+      color: #fff; font-weight: 800; font-size: 0.95rem; flex-shrink: 0;
+    }
+    .job-card-title { font-size: 1.06rem; font-weight: 700; color: var(--text-primary); cursor: pointer; }
+    .job-card-title:hover { color: var(--primary); }
+    .job-meta-row { display: flex; flex-wrap: wrap; gap: 0.55rem; font-size: 0.82rem; color: var(--text-secondary); }
+    .job-skills { display: flex; flex-wrap: wrap; gap: 0.38rem; }
+    .skill-chip {
+      font-size: 0.76rem; padding: 0.22rem 0.58rem; border-radius: var(--radius-sm);
+      background-color: var(--bg-subtle); color: var(--text-secondary); font-weight: 500;
+    }
+    .job-card-footer {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      padding-top: 0.85rem; border-top: 1px solid var(--border);
+    }
+
+    /* Job Listings & Details */
+    .jobs-layout { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 1.5rem; align-items: start; padding: 2rem 0; }
+    .jobs-list-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
+    .job-details-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(280px, 0.95fr); gap: 1.5rem; padding: 2rem 0; align-items: start; }
+    .summary-row {
+      display: flex; justify-content: space-between; gap: 0.75rem; padding: 0.65rem 0;
+      border-bottom: 1px solid var(--border); font-size: 0.92rem;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .detail-list { display: flex; flex-direction: column; gap: 0.5rem; color: var(--text-secondary); }
+    .detail-list li::before { content: "✓ "; color: var(--primary); font-weight: 700; }
+
+    /* Auth */
+    .auth-page {
+      min-height: calc(100vh - var(--navbar-height) - 100px);
+      display: flex; align-items: center; justify-content: center; padding: 2.5rem 1.25rem;
+      background: radial-gradient(circle at top left, #eef2ff 0%, #f8fafc 55%, #e0f2fe 100%);
+    }
+    .auth-card { width: 100%; max-width: 480px; padding: 2rem; }
+    .auth-card-wide { max-width: 580px; }
+    .role-switch {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.45rem;
+      background-color: var(--bg-subtle); padding: 0.32rem; border-radius: var(--radius-md); margin-bottom: 1.25rem;
+    }
+    .role-switch-btn {
+      border: none; background: transparent; padding: 0.52rem; border-radius: var(--radius-sm);
+      font-weight: 600; font-size: 0.9rem; color: var(--text-secondary);
+    }
+    .role-switch-btn.active { background: var(--bg-surface); color: var(--primary); box-shadow: var(--shadow-xs); }
+    .demo-box {
+      margin-top: 1.25rem; padding: 0.95rem; border-radius: var(--radius-md);
+      background-color: var(--bg-subtle); border: 1px solid var(--border);
+    }
+
+    /* Dashboard & Profile */
+    .dashboard-wrap { padding: 2rem 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-bottom: 1.75rem; }
+    .stat-card { display: flex; align-items: center; gap: 0.9rem; padding: 1.2rem; }
+    .stat-icon {
+      width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center;
+      font-weight: 800; font-size: 1.1rem; flex-shrink: 0;
+    }
+    .stat-value { font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+    .stat-label { font-size: 0.84rem; color: var(--text-secondary); }
+    .tabs-bar { display: flex; gap: 0.5rem; border-bottom: 1px solid var(--border); margin-bottom: 1.35rem; overflow-x: auto; }
+    .tab-btn {
+      background: none; border: none; padding: 0.72rem 1.1rem; font-weight: 600; font-size: 0.93rem;
+      color: var(--text-secondary); border-bottom: 2px solid transparent; white-space: nowrap;
+    }
+    .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+    .dashboard-split { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(270px, 1fr); gap: 1.5rem; align-items: start; }
+    .profile-layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .profile-avatar-lg {
+      width: 76px; height: 76px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: #fff; display: grid; place-items: center; font-size: 1.65rem; font-weight: 800; margin: 0 auto 0.9rem;
+    }
+    .progress-track { width: 100%; height: 8px; border-radius: var(--radius-full); background: var(--bg-subtle); overflow: hidden; margin: 0.5rem 0; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--success)); }
+    .skill-tag-removable {
+      display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-full); background: var(--bg-accent-soft); color: var(--primary-hover);
+      font-size: 0.82rem; font-weight: 600;
+    }
+    .skill-tag-removable button { border: none; background: none; color: inherit; font-weight: 700; }
+
+    /* Table */
+    .table-wrapper { width: 100%; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--bg-surface); }
+    .data-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+    .data-table th {
+      background-color: var(--bg-subtle); color: var(--text-secondary); font-weight: 600;
+      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em;
+      padding: 0.82rem 1rem; border-bottom: 1px solid var(--border);
+    }
+    .data-table td { padding: 0.9rem 1rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    .data-table tr:last-child td { border-bottom: none; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background-color: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center;
+      padding: 1rem; z-index: 1000;
+    }
+    .modal-panel {
+      width: 100%; max-width: 600px; max-height: 90vh; overflow-y: auto;
+      background-color: var(--bg-surface); border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg); padding: 1.65rem;
+    }
+    .modal-header {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 1.15rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+    }
+
+    /* Toast */
+    .toast-container { position: fixed; bottom: 1.25rem; right: 1.25rem; z-index: 1100; display: flex; flex-direction: column; gap: 0.55rem; }
+    .toast {
+      padding: 0.82rem 1.15rem; border-radius: var(--radius-md); color: #fff;
+      box-shadow: var(--shadow-lg); font-size: 0.9rem; font-weight: 500;
+    }
+    .toast-success { background-color: #065f46; }
+    .toast-error { background-color: #991b1b; }
+
+    /* Empty State & Footer */
+    .empty-state {
+      text-align: center; padding: 2.75rem 1.25rem; background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong); border-radius: var(--radius-lg); color: var(--text-secondary);
+    }
+    .footer { background-color: var(--text-primary); color: #cbd5e1; padding: 3rem 0 1.75rem; margin-top: 3.5rem; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer h4 { color: #fff; font-size: 0.95rem; margin-bottom: 0.8rem; }
+    .footer-links { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.88rem; }
+    .footer-links button { background: none; border: none; color: #cbd5e1; text-align: left; padding: 0; }
+    .footer-links button:hover { color: #fff; }
+    .footer-bottom { padding-top: 1.25rem; display: flex; justify-content: space-between; font-size: 0.84rem; color: #94a3b8; flex-wrap: wrap; gap: 0.75rem; }
+
+    @media (max-width: 960px) {
+      .navbar-links, .navbar-actions { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+      .hero-grid, .jobs-layout, .job-details-grid, .dashboard-split, .profile-layout, .contact-grid { grid-template-columns: 1fr; }
+      .jobs-grid, .about-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .hero-search, .form-grid-2, .jobs-grid, .about-grid, .jobs-list-grid, .stats-grid, .footer-grid {
+        grid-template-columns: 1fr; flex-direction: column; align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell"></div>
+  <div id="toast-root" class="toast-container"></div>
+  <div id="modal-root"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'campushire_portal_singlefile_v1';
+
+      // Lightweight deterministic salted hash so passwords are never stored in plain text (works offline/file://)
+      function hashPassword(plain) {
+        const str = 'campushire_salt::' + String(plain);
+        let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+        for (let i = 0; i < str.length; i++) {
+          const ch = str.charCodeAt(i);
+          h1 = Math.imul(h1 ^ ch, 2654435761);
+          h2 = Math.imul(h2 ^ ch, 1597334677);
+        }
+        h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+        h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+        return 'h$' + (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      const DEFAULT_DATA = {
+        users: [
+          {
+            id: 1,
+            name: 'Campus Career Admin',
+            email: 'admin@campushire.edu',
+            phone: '+1 (555) 100-2000',
+            passwordHash: hashPassword('admin123'),
+            role: 'admin',
+            isActive: true,
+            createdAt: '2026-01-10',
+          },
+          {
+            id: 2,
+            name: 'Aarav Sharma',
+            email: 'student@campushire.edu',
+            phone: '+1 (555) 234-8910',
+            passwordHash: hashPassword('password123'),
+            role: 'student',
+            isActive: true,
+            university: 'State Tech University',
+            major: 'B.S. Computer Science',
+            graduationYear: '2027',
+            gpa: '3.8',
+            location: 'Austin, TX',
+            bio: 'Computer Science junior passionate about React, Python, and building clean web applications.',
+            skills: ['React', 'JavaScript', 'Python', 'SQL', 'CSS3'],
+            portfolioUrl: 'https://github.com/aarav-dev',
+            linkedinUrl: 'https://linkedin.com/in/aarav-sharma',
+            resumeName: 'Aarav_Sharma_Resume.pdf',
+            createdAt: '2026-09-15',
+          },
+          {
+            id: 3,
+            name: 'Maya Patel',
+            email: 'maya.patel@campushire.edu',
+            phone: '+1 (555) 892-1450',
+            passwordHash: hashPassword('password123'),
+            role: 'student',
+            isActive: true,
+            university: 'Metro Design Institute',
+            major: 'B.F.A. Interaction Design',
+            graduationYear: '2026',
+            gpa: '3.9',
+            location: 'New York, NY',
+            bio: 'Design senior focused on responsive UI systems, accessibility, and user research.',
+            skills: ['Figma', 'UI/UX', 'CSS3', 'HTML5', 'Prototyping'],
+            portfolioUrl: 'https://dribbble.com/mayapatel',
+            linkedinUrl: 'https://linkedin.com/in/maya-patel',
+            resumeName: 'Maya_Patel_Portfolio.pdf',
+            createdAt: '2026-10-02',
+          },
+        ],
+        jobs: [
+          {
+            id: 1,
+            title: 'Frontend Developer Intern',
+            company: 'NovaSpark Labs',
+            location: 'Remote',
+            workMode: 'Remote',
+            jobType: 'Internship',
+            category: 'Engineering',
+            salary: '$24/hr',
+            experienceLevel: 'Student / Beginner',
+            deadline: '2027-01-25',
+            skills: ['React', 'JavaScript', 'HTML5', 'CSS3'],
+            description: 'Join our frontend engineering squad to build modern React dashboards and responsive user interfaces for university learners.',
+            responsibilities: [
+              'Build reusable React components using modern CSS.',
+              'Collaborate with UI designers and backend Python developers.',
+              'Write clean, accessible HTML5 markup.',
+            ],
+            requirements: [
+              'Currently enrolled in CS or related program.',
+              'Hands-on experience with React and JavaScript.',
+              'Strong attention to responsive layout details.',
+            ],
+            isActive: true,
+          },
+          {
+            id: 2,
+            title: 'Python Backend Intern',
+            company: 'CloudScale Systems',
+            location: 'Seattle, WA',
+            workMode: 'Hybrid',
+            jobType: 'Internship',
+            category: 'Engineering',
+            salary: '$27/hr',
+            experienceLevel: 'Entry Level',
+            deadline: '2027-02-05',
+            skills: ['Python', 'FastAPI', 'SQLite', 'SQLAlchemy'],
+            description: 'Develop RESTful APIs with FastAPI and SQLAlchemy, write SQL queries, and maintain reliable backend services.',
+            responsibilities: [
+              'Design REST endpoints with input validation.',
+              'Optimize SQLite and PostgreSQL queries.',
+              'Write integration tests for API routes.',
+            ],
+            requirements: [
+              'Familiarity with Python and REST API concepts.',
+              'Basic knowledge of relational databases and SQL.',
+            ],
+            isActive: true,
+          },
+          {
+            id: 3,
+            title: 'UI/UX Design Assistant',
+            company: 'PixelCraft Studio',
+            location: 'New York, NY',
+            workMode: 'Remote',
+            jobType: 'Part-Time',
+            category: 'Design',
+            salary: '$22/hr',
+            experienceLevel: 'Student / Beginner',
+            deadline: '2027-01-30',
+            skills: ['Figma', 'Wireframing', 'CSS3', 'Design Systems'],
+            description: 'Craft clean user flows, wireframes, and interactive Figma prototypes for ed-tech products while working 15 hours a week.',
+            responsibilities: [
+              'Create wireframes and high-fidelity mockups in Figma.',
+              'Conduct usability reviews with student testers.',
+              'Maintain UI style guides.',
+            ],
+            requirements: [
+              'Portfolio demonstrating UI/UX coursework or personal projects.',
+              'Proficiency in Figma.',
+            ],
+            isActive: true,
+          },
+          {
+            id: 4,
+            title: 'Data Analytics Campus Fellow',
+            company: 'MetricFlow AI',
+            location: 'Austin, TX',
+            workMode: 'Hybrid',
+            jobType: 'Internship',
+            category: 'Data & AI',
+            salary: '$25/hr',
+            experienceLevel: 'Entry Level',
+            deadline: '2027-02-12',
+            skills: ['SQL', 'Python', 'Data Visualization', 'Excel'],
+            description: 'Analyze student engagement trends, write analytical SQL queries, and build executive reporting dashboards.',
+            responsibilities: [
+              'Write structured SQL queries to aggregate platform KPIs.',
+              'Clean datasets using Python pandas.',
+              'Present weekly insight briefs.',
+            ],
+            requirements: [
+              'Strong SQL fundamentals and basic Python.',
+              'Analytical problem-solving skills.',
+            ],
+            isActive: true,
+          },
+          {
+            id: 5,
+            title: 'Campus IT Support Associate',
+            company: 'University Tech Services',
+            location: 'On-Campus',
+            workMode: 'On-Site',
+            jobType: 'Part-Time',
+            category: 'IT & Support',
+            salary: '$18/hr',
+            experienceLevel: 'No Experience Needed',
+            deadline: '2027-02-20',
+            skills: ['Troubleshooting', 'Customer Support', 'Windows', 'macOS'],
+            description: 'Flexible on-campus part-time role assisting students and faculty with classroom technology, Wi-Fi, and lab workstations.',
+            responsibilities: [
+              'Assist walk-in students at the campus tech desk.',
+              'Resolve software and network tickets.',
+              'Maintain lab hardware.',
+            ],
+            requirements: [
+              'Enrolled student in good standing.',
+              'Clear communication and helpful attitude.',
+            ],
+            isActive: true,
+          },
+          {
+            id: 6,
+            title: 'Junior Full-Stack Engineer (New Grad)',
+            company: 'BrightPath EdTech',
+            location: 'Chicago, IL',
+            workMode: 'Remote',
+            jobType: 'Full-Time',
+            category: 'Engineering',
+            salary: '$82,000/yr',
+            experienceLevel: 'New Grad',
+            deadline: '2027-03-01',
+            skills: ['React', 'Python', 'FastAPI', 'SQL'],
+            description: 'Full-time entry-level software role building student learning tools with modern web frontend and Python backend.',
+            responsibilities: [
+              'Ship end-to-end features across React and Python.',
+              'Participate in code reviews and sprint planning.',
+              'Ensure application security and data integrity.',
+            ],
+            requirements: [
+              'Graduating senior or recent graduate in CS.',
+              'Experience building full-stack web projects.',
+            ],
+            isActive: true,
+          },
+        ],
+        applications: [
+          {
+            id: 1,
+            jobId: 1,
+            studentId: 2,
+            coverLetter: 'I have built multiple React projects in my coursework and love crafting clean, responsive interfaces. Excited to join NovaSpark Labs!',
+            resumeName: 'Aarav_Sharma_Resume.pdf',
+            status: 'Pending',
+            appliedAt: '2026-12-10',
+          },
+          {
+            id: 2,
+            jobId: 3,
+            studentId: 3,
+            coverLetter: 'As an Interaction Design senior with extensive Figma component library experience, I would love to contribute to PixelCraft Studio.',
+            resumeName: 'Maya_Patel_Portfolio.pdf',
+            status: 'Accepted',
+            appliedAt: '2026-12-11',
+          },
+        ],
+        currentUserId: null,
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) return JSON.parse(raw);
+        } catch (e) {}
+        return JSON.parse(JSON.stringify(DEFAULT_DATA));
+      }
+
+      let db = loadState();
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+        } catch (e) {}
+      }
+
+      const ui = {
+        page: 'home',
+        selectedJobId: null,
+        mobileMenuOpen: false,
+        loginTab: 'student',
+        adminTab: 'jobs',
+        jobSearch: '',
+        locationFilter: '',
+        categoryFilter: 'All',
+        typeFilter: 'All',
+        modeFilter: 'All',
+        adminSearch: '',
+        authError: '',
+        contactNotice: null,
+      };
+
+      function getCurrentUser() {
+        return db.users.find((u) => u.id === db.currentUserId) || null;
+      }
+
+      function showToast(message, type = 'success') {
+        const root = document.getElementById('toast-root');
+        const el = document.createElement('div');
+        el.className = `toast ${type === 'error' ? 'toast-error' : 'toast-success'}`;
+        el.textContent = message;
+        root.appendChild(el);
+        setTimeout(() => {
+          el.remove();
+        }, 3200);
+      }
+
+      function navigate(page, opts = {}) {
+        ui.page = page;
+        ui.mobileMenuOpen = false;
+        ui.authError = '';
+        if (opts.jobId !== undefined) ui.selectedJobId = opts.jobId;
+        if (opts.search !== undefined) ui.jobSearch = opts.search;
+
+        // Role guards
+        const user = getCurrentUser();
+        if ((page === 'dashboard' || page === 'profile') && (!user || user.role !== 'student')) {
+          ui.page = user?.role === 'admin' ? 'admin' : 'login';
+          if (!user) showToast('Please log in as a student to continue.', 'error');
+        }
+        if (page === 'admin' && (!user || user.role !== 'admin')) {
+          ui.page = user ? 'dashboard' : 'login';
+          ui.loginTab = 'admin';
+          showToast('Administrator access required.', 'error');
+        }
+
+        render();
+        if (opts.scrollTo) {
+          setTimeout(() => {
+            const target = document.getElementById(opts.scrollTo);
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+          }, 40);
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function getCompanyColor(id) {
+        const colors = ['#4f46e5', '#0ea5e9', '#10b981', '#8b5cf6', '#ec4899', '#f59e0b'];
+        return colors[id % colors.length];
+      }
+
+      function getInitials(name) {
+        return String(name || 'CH')
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((w) => (w[0] || '').toUpperCase())
+          .join('') || 'CH';
+      }
+
+      function renderJobCard(job) {
+        const user = getCurrentUser();
+        const hasApplied =
+          user &&
+          user.role === 'student' &&
+          db.applications.some((a) => a.jobId === job.id && a.studentId === user.id);
+
+        const typeBadge =
+          job.jobType === 'Internship'
+            ? 'badge-primary'
+            : job.jobType === 'Part-Time'
+            ? 'badge-info'
+            : 'badge-success';
+
+        return `
+          <article class="card card-hover job-card">
+            <div>
+              <div class="job-card-company-row">
+                <div class="company-badge" style="background-color:${getCompanyColor(job.id)}">
+                  ${escapeHtml(getInitials(job.company))}
+                </div>
+                <div>
+                  <div class="job-card-title" data-action="view-job" data-id="${job.id}">${escapeHtml(job.title)}</div>
+                  <div style="font-size:0.88rem;color:var(--text-secondary);font-weight:500">${escapeHtml(job.company)}</div>
+                </div>
+              </div>
+
+              <div class="job-meta-row" style="margin-top:0.85rem">
+                <span class="badge ${typeBadge}">${escapeHtml(job.jobType)}</span>
+                <span class="badge badge-neutral">${escapeHtml(job.workMode)}</span>
+                <span class="badge badge-neutral">${escapeHtml(job.category)}</span>
+              </div>
+
+              <div class="job-meta-row" style="margin-top:0.55rem">
+                <span>📍 ${escapeHtml(job.location)}</span>
+                <span>⏰ Due ${escapeHtml(job.deadline)}</span>
+              </div>
+
+              <div class="job-skills" style="margin-top:0.8rem">
+                ${(job.skills || []).slice(0, 4).map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="job-card-footer">
+              <strong style="font-size:0.95rem">${escapeHtml(job.salary)}</strong>
+              <div style="display:flex;align-items:center;gap:0.45rem">
+                ${hasApplied ? '<span class="badge badge-success">✓ Applied</span>' : ''}
+                <button type="button" class="btn btn-secondary btn-sm" data-action="view-job" data-id="${job.id}">View Details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function renderNavbar() {
+        const user = getCurrentUser();
+        const initials = user ? getInitials(user.name) : '';
+
+        return `
+          <header class="navbar">
+            <div class="container navbar-inner">
+              <button type="button" class="navbar-brand" data-nav="home">
+                <span class="brand-logo">CH</span>
+                <span>CampusHire</span>
+              </button>
+
+              <nav class="navbar-links">
+                <button type="button" class="nav-link ${ui.page === 'home' ? 'active' : ''}" data-nav="home">Home</button>
+                <button type="button" class="nav-link" data-nav="home" data-scroll="about">About</button>
+                <button type="button" class="nav-link ${ui.page === 'jobs' || ui.page === 'job-details' ? 'active' : ''}" data-nav="jobs">Jobs</button>
+                <button type="button" class="nav-link" data-nav="home" data-scroll="contact">Contact</button>
+                ${user?.role === 'student' ? `
+                  <button type="button" class="nav-link ${ui.page === 'dashboard' ? 'active' : ''}" data-nav="dashboard">Dashboard</button>
+                  <button type="button" class="nav-link ${ui.page === 'profile' ? 'active' : ''}" data-nav="profile">Profile</button>
+                ` : ''}
+                ${user?.role === 'admin' ? `
+                  <button type="button" class="nav-link ${ui.page === 'admin' ? 'active' : ''}" data-nav="admin">Admin Dashboard</button>
+                ` : ''}
+              </nav>
+
+              <div class="navbar-actions">
+                ${user ? `
+                  <button type="button" class="user-pill" style="border:1px solid var(--border)" data-nav="${user.role === 'admin' ? 'admin' : 'profile'}">
+                    <span class="user-avatar">${escapeHtml(initials)}</span>
+                    <span>${escapeHtml(user.name.split(' ')[0])}</span>
+                    ${user.role === 'admin' ? '<span class="badge badge-primary">Admin</span>' : ''}
+                  </button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="logout">Logout</button>
+                ` : `
+                  <button type="button" class="btn btn-ghost" data-nav="login">Login</button>
+                  <button type="button" class="btn btn-primary" data-nav="register">Register</button>
+                `}
+              </div>
+
+              <button type="button" class="mobile-menu-btn" data-action="toggle-menu" aria-label="Menu">
+                ${ui.mobileMenuOpen ? '✕' : '☰'}
+              </button>
+            </div>
+
+            ${ui.mobileMenuOpen ? `
+              <div class="mobile-drawer">
+                <button type="button" class="nav-link" style="text-align:left" data-nav="home">Home</button>
+                <button type="button" class="nav-link" style="text-align:left" data-nav="home" data-scroll="about">About</button>
+                <button type="button" class="nav-link" style="text-align:left" data-nav="jobs">Jobs</button>
+                <button type="button" class="nav-link" style="text-align:left" data-nav="home" data-scroll="contact">Contact</button>
+                ${user?.role === 'student' ? `
+                  <button type="button" class="nav-link" style="text-align:left" data-nav="dashboard">Student Dashboard</button>
+                  <button type="button" class="nav-link" style="text-align:left" data-nav="profile">My Profile</button>
+                ` : ''}
+                ${user?.role === 'admin' ? `
+                  <button type="button" class="nav-link" style="text-align:left" data-nav="admin">Admin Dashboard</button>
+                ` : ''}
+                <div style="border-top:1px solid var(--border);padding-top:0.65rem;display:flex;flex-direction:column;gap:0.5rem">
+                  ${user ? `
+                    <button type="button" class="btn btn-secondary" data-action="logout">Logout (${escapeHtml(user.name)})</button>
+                  ` : `
+                    <button type="button" class="btn btn-secondary" data-nav="login">Login</button>
+                    <button type="button" class="btn btn-primary" data-nav="register">Register as Student</button>
+                  `}
+                </div>
+              </div>
+            ` : ''}
+          </header>
+        `;
+      }
+
+      function renderHome() {
+        const user = getCurrentUser();
+        const activeJobs = db.jobs.filter((j) => j.isActive);
+        const studentsCount = db.users.filter((u) => u.role === 'student').length;
+
+        return `
+          <section id="home" class="hero">
+            <div class="container hero-grid">
+              <div>
+                <div class="hero-eyebrow">🎓 University Student Career &amp; Internship Platform</div>
+                <h1 class="hero-title">Find Student Jobs &amp; Internships <span>Built for Your Future</span></h1>
+                <p class="hero-subtitle">
+                  CampusHire connects students directly with verified employers offering internships,
+                  flexible part-time campus roles, and new-grad careers.
+                </p>
+
+                <form id="hero-search-form" class="hero-search">
+                  <input type="text" id="hero-search-input" placeholder="Search jobs by title, company, or skill..." value="${escapeHtml(ui.jobSearch)}" />
+                  <button type="submit" class="btn btn-primary">Search Jobs</button>
+                </form>
+
+                <div style="display:flex;gap:0.75rem;margin-top:1.35rem;flex-wrap:wrap">
+                  ${user ? `
+                    <button type="button" class="btn btn-primary" data-nav="${user.role === 'admin' ? 'admin' : 'dashboard'}">
+                      Go to ${user.role === 'admin' ? 'Admin' : 'Student'} Dashboard →
+                    </button>
+                  ` : `
+                    <button type="button" class="btn btn-primary" data-nav="register">Register as Student</button>
+                    <button type="button" class="btn btn-secondary" data-nav="login">Login to Portal</button>
+                  `}
+                </div>
+              </div>
+
+              <div class="card" style="box-shadow:var(--shadow-lg);border-radius:var(--radius-xl)">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.1rem">
+                  <div>
+                    <span class="badge badge-success">Live Portal Snapshot</span>
+                    <h3 style="margin-top:0.4rem">CampusHire Metrics</h3>
+                  </div>
+                  <div class="brand-logo" style="width:42px;height:42px">💼</div>
+                </div>
+                <div class="hero-stat-grid">
+                  <div class="hero-stat-box"><strong>${activeJobs.length}</strong><span>Active Openings</span></div>
+                  <div class="hero-stat-box"><strong>${studentsCount}</strong><span>Registered Students</span></div>
+                  <div class="hero-stat-box"><strong>${db.applications.length}</strong><span>Applications Sent</span></div>
+                  <div class="hero-stat-box"><strong>100%</strong><span>Student Verified</span></div>
+                </div>
+                <div style="margin-top:1rem;padding-top:0.75rem;border-top:1px solid var(--border);font-size:0.86rem;color:var(--text-secondary)">
+                  ✓ Resume uploads &amp; real-time application status tracking
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="about" class="section">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h2>About CampusHire</h2>
+                  <p>Built to simplify campus recruiting for students and university career administrators.</p>
+                </div>
+              </div>
+              <div class="about-grid">
+                <div class="card">
+                  <div class="brand-logo" style="margin-bottom:0.9rem">🎓</div>
+                  <h3 style="margin-bottom:0.45rem">Student-First Experience</h3>
+                  <p style="color:var(--text-secondary);font-size:0.94rem">
+                    Create your student profile once, upload your resume, and apply to internships or part-time campus jobs in seconds.
+                  </p>
+                </div>
+                <div class="card">
+                  <div class="brand-logo" style="margin-bottom:0.9rem">📋</div>
+                  <h3 style="margin-bottom:0.45rem">Live Application Tracking</h3>
+                  <p style="color:var(--text-secondary);font-size:0.94rem">
+                    Check whether your applications are Pending, Accepted, or Rejected directly from your Student Dashboard.
+                  </p>
+                </div>
+                <div class="card">
+                  <div class="brand-logo" style="margin-bottom:0.9rem">🛡️</div>
+                  <h3 style="margin-bottom:0.45rem">Admin Management</h3>
+                  <p style="color:var(--text-secondary);font-size:0.94rem">
+                    Administrators can add, edit, or delete job postings, manage student accounts, and update application statuses.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section id="jobs-preview" class="section" style="background-color:var(--bg-subtle)">
+            <div class="container">
+              <div class="section-header">
+                <div>
+                  <h2>Available Job Opportunities</h2>
+                  <p>Explore open internships, part-time roles, and entry-level positions.</p>
+                </div>
+                <button type="button" class="btn btn-primary" data-nav="jobs">View &amp; Filter All Jobs →</button>
+              </div>
+              <div class="jobs-grid">
+                ${activeJobs.slice(0, 6).map(renderJobCard).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section id="contact" class="section">
+            <div class="container contact-grid">
+              <div>
+                <h2 style="font-size:1.8rem;margin-bottom:0.6rem">Contact Career Support</h2>
+                <p style="color:var(--text-secondary);margin-bottom:1.25rem">
+                  Have questions about an internship, student verification, or employer partnerships? Reach out to our career team.
+                </p>
+                <div style="display:flex;flex-direction:column;gap:0.75rem;color:var(--text-secondary)">
+                  <div>📧 careers@campushire.edu</div>
+                  <div>📞 +1 (555) 100-2000</div>
+                  <div>📍 Student Union Building, Suite 210</div>
+                </div>
+              </div>
+
+              <form id="contact-form" class="card">
+                <h3 style="margin-bottom:1rem">Send Us a Message</h3>
+                ${ui.contactNotice ? `<div class="${ui.contactNotice.type === 'success' ? 'form-success' : 'form-error'}">${escapeHtml(ui.contactNotice.text)}</div>` : ''}
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Your Name</label>
+                    <input type="text" name="name" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" name="email" class="form-control" required />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Subject</label>
+                  <input type="text" name="subject" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Message</label>
+                  <textarea name="message" class="form-control" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+              </form>
+            </div>
+          </section>
+        `;
+      }
+
+      function renderLogin() {
+        return `
+          <div class="auth-page">
+            <div class="card auth-card">
+              <div style="text-align:center;margin-bottom:1.35rem">
+                <h1 style="font-size:1.6rem;margin-bottom:0.35rem">Sign In to CampusHire</h1>
+                <p style="color:var(--text-secondary);font-size:0.93rem">Select your role and enter your credentials</p>
+              </div>
+
+              <div class="role-switch">
+                <button type="button" class="role-switch-btn ${ui.loginTab === 'student' ? 'active' : ''}" data-action="login-tab" data-tab="student">
+                  🎓 Student Login
+                </button>
+                <button type="button" class="role-switch-btn ${ui.loginTab === 'admin' ? 'active' : ''}" data-action="login-tab" data-tab="admin">
+                  🛡️ Admin Login
+                </button>
+              </div>
+
+              ${ui.authError ? `<div class="form-error">${escapeHtml(ui.authError)}</div>` : ''}
+
+              <form id="login-form">
+                <div class="form-group">
+                  <label class="form-label">${ui.loginTab === 'admin' ? 'Administrator Email' : 'Student Email'}</label>
+                  <input type="email" name="email" class="form-control" placeholder="${ui.loginTab === 'admin' ? 'admin@campushire.edu' : 'student@campushire.edu'}" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Password</label>
+                  <input type="password" name="password" class="form-control" placeholder="Enter your password" required />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%">
+                  Sign In as ${ui.loginTab === 'admin' ? 'Admin' : 'Student'}
+                </button>
+              </form>
+
+              <div class="demo-box">
+                <div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:var(--text-secondary);margin-bottom:0.55rem">
+                  Quick Demo Login
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem">
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="demo-student">Demo Student</button>
+                  <button type="button" class="btn btn-secondary btn-sm" data-action="demo-admin">Demo Admin</button>
+                </div>
+                <p style="font-size:0.76rem;color:var(--text-muted);margin-top:0.55rem">
+                  Student: student@campushire.edu / password123<br/>
+                  Admin: admin@campushire.edu / admin123
+                </p>
+              </div>
+
+              <div style="text-align:center;margin-top:1.25rem;font-size:0.9rem;color:var(--text-secondary)">
+                New student? <button type="button" class="btn-ghost" style="border:none;color:var(--primary);font-weight:600;padding:0" data-nav="register">Register Now</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderRegister() {
+        return `
+          <div class="auth-page">
+            <div class="card auth-card auth-card-wide">
+              <div style="text-align:center;margin-bottom:1.35rem">
+                <h1 style="font-size:1.6rem;margin-bottom:0.35rem">Student Registration</h1>
+                <p style="color:var(--text-secondary);font-size:0.93rem">Create your account to search jobs, upload your resume, and apply</p>
+              </div>
+
+              ${ui.authError ? `<div class="form-error">${escapeHtml(ui.authError)}</div>` : ''}
+
+              <form id="register-form">
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" name="name" class="form-control" placeholder="Jordan Lee" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="jordan@university.edu" required />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" name="phone" class="form-control" placeholder="+1 (555) 234-5678" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Graduation Year</label>
+                    <select name="graduationYear" class="form-control">
+                      <option value="2026">2026</option>
+                      <option value="2027" selected>2027</option>
+                      <option value="2028">2028</option>
+                      <option value="2029">2029</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">University</label>
+                    <input type="text" name="university" class="form-control" placeholder="State Tech University" />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Major / Program</label>
+                    <input type="text" name="major" class="form-control" placeholder="B.S. Computer Science" />
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="At least 6 characters" required />
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" name="confirmPassword" class="form-control" placeholder="Re-enter password" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.35rem">Create Student Account</button>
+              </form>
+
+              <div style="text-align:center;margin-top:1.25rem;font-size:0.9rem;color:var(--text-secondary)">
+                Already registered? <button type="button" class="btn-ghost" style="border:none;color:var(--primary);font-weight:600;padding:0" data-nav="login">Login Here</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function getFilteredJobs() {
+        const q = ui.jobSearch.trim().toLowerCase();
+        const loc = ui.locationFilter.trim().toLowerCase();
+        return db.jobs
+          .filter((j) => j.isActive)
+          .filter((j) => {
+            if (!q) return true;
+            return (
+              j.title.toLowerCase().includes(q) ||
+              j.company.toLowerCase().includes(q) ||
+              (j.skills || []).some((s) => s.toLowerCase().includes(q))
+            );
+          })
+          .filter((j) => (!loc ? true : j.location.toLowerCase().includes(loc)))
+          .filter((j) => (ui.categoryFilter === 'All' ? true : j.category === ui.categoryFilter))
+          .filter((j) => (ui.typeFilter === 'All' ? true : j.jobType === ui.typeFilter))
+          .filter((j) => (ui.modeFilter === 'All' ? true : j.workMode === ui.modeFilter));
+      }
+
+      function renderJobsPage() {
+        const filtered = getFilteredJobs();
+        return `
+          <div class="page-header">
+            <div class="container">
+              <h1>Available Student Jobs &amp; Internships</h1>
+              <p>Search by job title or company, and filter by location, category, and job type.</p>
+            </div>
+          </div>
+          <div class="container jobs-layout">
+            <aside class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:0.75rem;margin-bottom:1rem;border-bottom:1px solid var(--border)">
+                <strong>Filters</strong>
+                <button type="button" class="btn btn-ghost btn-sm" data-action="reset-filters">Reset</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Location</label>
+                <input type="text" id="filter-location" class="form-control" placeholder="e.g. Remote, Austin" value="${escapeHtml(ui.locationFilter)}" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category</label>
+                <select id="filter-category" class="form-control">
+                  ${['All', 'Engineering', 'Design', 'Data & AI', 'IT & Support', 'Marketing']
+                    .map((c) => `<option value="${c}" ${ui.categoryFilter === c ? 'selected' : ''}>${c}</option>`)
+                    .join('')}
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Job Type</label>
+                <select id="filter-type" class="form-control">
+                  ${['All', 'Internship', 'Part-Time', 'Full-Time']
+                    .map((t) => `<option value="${t}" ${ui.typeFilter === t ? 'selected' : ''}>${t}</option>`)
+                    .join('')}
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0">
+                <label class="form-label">Work Mode</label>
+                <select id="filter-mode" class="form-control">
+                  ${['All', 'Remote', 'Hybrid', 'On-Site']
+                    .map((m) => `<option value="${m}" ${ui.modeFilter === m ? 'selected' : ''}>${m}</option>`)
+                    .join('')}
+                </select>
+              </div>
+            </aside>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.15rem;flex-wrap:wrap">
+                <input type="text" id="jobs-search-input" class="form-control" style="max-width:440px" placeholder="Search by title, company, or skill..." value="${escapeHtml(ui.jobSearch)}" />
+                <span style="font-size:0.9rem;font-weight:600;color:var(--text-secondary)">${filtered.length} ${filtered.length === 1 ? 'job' : 'jobs'} found</span>
+              </div>
+
+              ${filtered.length === 0 ? `
+                <div class="empty-state">
+                  <h3>No matching jobs found</h3>
+                  <p>Try adjusting your search keywords or resetting filters.</p>
+                  <button type="button" class="btn btn-primary" style="margin-top:0.85rem" data-action="reset-filters">Show All Jobs</button>
+                </div>
+              ` : `
+                <div class="jobs-list-grid">
+                  ${filtered.map(renderJobCard).join('')}
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderJobDetails() {
+        const job = db.jobs.find((j) => j.id === ui.selectedJobId);
+        if (!job) {
+          return `
+            <div class="container section">
+              <div class="empty-state">
+                <h2>Job Not Found</h2>
+                <button type="button" class="btn btn-primary" style="margin-top:1rem" data-nav="jobs">Back to Jobs</button>
+              </div>
+            </div>
+          `;
+        }
+        const user = getCurrentUser();
+        const existingApp = user
+          ? db.applications.find((a) => a.jobId === job.id && a.studentId === user.id)
+          : null;
+        const applicantsCount = db.applications.filter((a) => a.jobId === job.id).length;
+
+        return `
+          <div class="page-header" style="padding:1.25rem 0">
+            <div class="container">
+              <button type="button" class="btn btn-ghost btn-sm" data-nav="jobs">← Back to All Jobs</button>
+            </div>
+          </div>
+          <div class="container job-details-grid">
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem">
+                <div style="display:flex;align-items:center;gap:1rem">
+                  <div class="company-badge" style="width:56px;height:56px;font-size:1.1rem;background-color:${getCompanyColor(job.id)}">
+                    ${escapeHtml(getInitials(job.company))}
+                  </div>
+                  <div>
+                    <h1 style="font-size:1.6rem">${escapeHtml(job.title)}</h1>
+                    <div style="color:var(--text-secondary);font-size:0.94rem">
+                      <strong>${escapeHtml(job.company)}</strong> &bull; ${escapeHtml(job.location)} &bull; Due ${escapeHtml(job.deadline)}
+                    </div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:0.45rem;flex-wrap:wrap">
+                  <span class="badge badge-primary">${escapeHtml(job.jobType)}</span>
+                  <span class="badge badge-info">${escapeHtml(job.workMode)}</span>
+                  <span class="badge ${job.isActive ? 'badge-success' : 'badge-danger'}">${job.isActive ? 'Open' : 'Closed'}</span>
+                </div>
+              </div>
+
+              <h3 style="margin-top:1.25rem;margin-bottom:0.5rem">Job Description</h3>
+              <p style="color:var(--text-secondary)">${escapeHtml(job.description)}</p>
+
+              ${(job.responsibilities || []).length ? `
+                <h3 style="margin-top:1.4rem;margin-bottom:0.6rem">Responsibilities</h3>
+                <ul class="detail-list">
+                  ${job.responsibilities.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+                </ul>
+              ` : ''}
+
+              ${(job.requirements || []).length ? `
+                <h3 style="margin-top:1.4rem;margin-bottom:0.6rem">Requirements</h3>
+                <ul class="detail-list">
+                  ${job.requirements.map((r) => `<li>${escapeHtml(r)}</li>`).join('')}
+                </ul>
+              ` : ''}
+
+              <h3 style="margin-top:1.4rem;margin-bottom:0.6rem">Required Skills</h3>
+              <div class="job-skills">
+                ${(job.skills || []).map((s) => `<span class="skill-chip" style="padding:0.32rem 0.72rem;font-size:0.84rem">${escapeHtml(s)}</span>`).join('')}
+              </div>
+            </div>
+
+            <aside class="card">
+              <h3 style="margin-bottom:0.85rem">Job Summary</h3>
+              <div class="summary-row"><span>Compensation</span><strong>${escapeHtml(job.salary)}</strong></div>
+              <div class="summary-row"><span>Category</span><strong>${escapeHtml(job.category)}</strong></div>
+              <div class="summary-row"><span>Job Type</span><strong>${escapeHtml(job.jobType)}</strong></div>
+              <div class="summary-row"><span>Work Mode</span><strong>${escapeHtml(job.workMode)}</strong></div>
+              <div class="summary-row"><span>Experience</span><strong>${escapeHtml(job.experienceLevel)}</strong></div>
+              <div class="summary-row"><span>Applicants</span><strong>${applicantsCount}</strong></div>
+
+              <div style="margin-top:1.25rem">
+                ${existingApp ? `
+                  <div class="form-success" style="margin-bottom:0">✓ Applied (${escapeHtml(existingApp.status)})</div>
+                ` : job.isActive ? `
+                  <button type="button" class="btn btn-primary btn-lg" style="width:100%" data-action="open-apply" data-id="${job.id}">Apply for This Job</button>
+                ` : `
+                  <button type="button" class="btn btn-secondary btn-lg" style="width:100%" disabled>Applications Closed</button>
+                `}
+              </div>
+            </aside>
+          </div>
+        `;
+      }
+
+      function renderStudentDashboard() {
+        const user = getCurrentUser();
+        const myApps = db.applications.filter((a) => a.studentId === user.id);
+        const pending = myApps.filter((a) => a.status === 'Pending').length;
+        const accepted = myApps.filter((a) => a.status === 'Accepted').length;
+        const rejected = myApps.filter((a) => a.status === 'Rejected').length;
+        const appliedIds = new Set(myApps.map((a) => a.jobId));
+        const openRecs = db.jobs.filter((j) => j.isActive && !appliedIds.has(j.id)).slice(0, 3);
+
+        return `
+          <div class="page-header">
+            <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+              <div>
+                <h1>Welcome back, ${escapeHtml(user.name.split(' ')[0])}</h1>
+                <p>${escapeHtml(user.major || 'Student')} &bull; ${escapeHtml(user.university || 'University')} (Class of ${escapeHtml(user.graduationYear || '2027')})</p>
+              </div>
+              <div style="display:flex;gap:0.65rem">
+                <button type="button" class="btn btn-secondary" data-nav="profile">Update Profile</button>
+                <button type="button" class="btn btn-primary" data-nav="jobs">Browse Jobs →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="container dashboard-wrap">
+            <div class="stats-grid">
+              <div class="card stat-card"><div class="stat-icon" style="background:var(--primary-light);color:var(--primary)">📨</div><div><div class="stat-value">${myApps.length}</div><div class="stat-label">Total Applications</div></div></div>
+              <div class="card stat-card"><div class="stat-icon" style="background:var(--warning-bg);color:var(--warning)">⏳</div><div><div class="stat-value">${pending}</div><div class="stat-label">Pending Review</div></div></div>
+              <div class="card stat-card"><div class="stat-icon" style="background:var(--success-bg);color:var(--success)">✓</div><div><div class="stat-value">${accepted}</div><div class="stat-label">Accepted</div></div></div>
+              <div class="card stat-card"><div class="stat-icon" style="background:var(--danger-bg);color:var(--danger)">✕</div><div><div class="stat-value">${rejected}</div><div class="stat-label">Rejected</div></div></div>
+            </div>
+
+            <div class="dashboard-split">
+              <div>
+                <h2 style="margin-bottom:1rem">My Job Applications</h2>
+                ${myApps.length === 0 ? `
+                  <div class="empty-state">
+                    <h3>No applications yet</h3>
+                    <p>Explore available internships and jobs to submit your first application.</p>
+                    <button type="button" class="btn btn-primary" style="margin-top:0.85rem" data-nav="jobs">Browse Jobs</button>
+                  </div>
+                ` : `
+                  <div class="table-wrapper">
+                    <table class="data-table">
+                      <thead>
+                        <tr><th>Job Title &amp; Company</th><th>Resume</th><th>Applied Date</th><th>Status</th><th>Action</th></tr>
+                      </thead>
+                      <tbody>
+                        ${myApps.map((app) => {
+                          const job = db.jobs.find((j) => j.id === app.jobId);
+                          const badge = app.status === 'Accepted' ? 'badge-success' : app.status === 'Rejected' ? 'badge-danger' : 'badge-warning';
+                          return `
+                            <tr>
+                              <td>
+                                ${job ? `<strong style="color:var(--primary);cursor:pointer" data-action="view-job" data-id="${job.id}">${escapeHtml(job.title)}</strong>` : '<strong>Job Removed</strong>'}
+                                <div style="font-size:0.82rem;color:var(--text-secondary)">${escapeHtml(job?.company || '-')}</div>
+                              </td>
+                              <td><span class="badge badge-neutral">${escapeHtml(app.resumeName)}</span></td>
+                              <td>${escapeHtml(app.appliedAt)}</td>
+                              <td><span class="badge ${badge}">${escapeHtml(app.status)}</span></td>
+                              <td><button type="button" class="btn btn-danger btn-sm" data-action="withdraw-app" data-id="${app.id}">Withdraw</button></td>
+                            </tr>
+                          `;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                `}
+              </div>
+
+              <aside style="display:flex;flex-direction:column;gap:1.15rem">
+                <div class="card">
+                  <h3 style="margin-bottom:0.55rem">Resume on File</h3>
+                  <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.85rem">
+                    <strong>${escapeHtml(user.resumeName || 'No resume uploaded yet')}</strong>
+                  </p>
+                  <button type="button" class="btn btn-secondary" style="width:100%" data-nav="profile">Manage Profile &amp; Resume</button>
+                </div>
+
+                <div class="card">
+                  <h3 style="margin-bottom:0.75rem">Recommended Jobs</h3>
+                  ${openRecs.length === 0 ? '<p style="font-size:0.88rem;color:var(--text-secondary)">You applied to all open roles!</p>' : `
+                    <div style="display:flex;flex-direction:column;gap:0.75rem">
+                      ${openRecs.map((j) => `
+                        <div style="padding:0.8rem;border:1px solid var(--border);border-radius:var(--radius-md)">
+                          <strong style="display:block;cursor:pointer" data-action="view-job" data-id="${j.id}">${escapeHtml(j.title)}</strong>
+                          <div style="font-size:0.82rem;color:var(--text-secondary);margin:0.2rem 0 0.45rem">${escapeHtml(j.company)} &bull; ${escapeHtml(j.location)}</div>
+                          <button type="button" class="btn btn-secondary btn-sm" data-action="view-job" data-id="${j.id}">View &amp; Apply</button>
+                        </div>
+                      `).join('')}
+                    </div>
+                  `}
+                </div>
+              </aside>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStudentProfile() {
+        const user = getCurrentUser();
+        const checks = [user.name, user.phone, user.university, user.major, user.bio, user.resumeName, (user.skills || []).length > 0];
+        const strength = Math.round((checks.filter(Boolean).length / checks.length) * 100);
+
+        return `
+          <div class="page-header">
+            <div class="container">
+              <h1>Student Profile &amp; Resume</h1>
+              <p>Keep your academic background, skills, and resume updated for employers.</p>
+            </div>
+          </div>
+
+          <div class="container dashboard-wrap profile-layout">
+            <aside class="card" style="text-align:center">
+              <div class="profile-avatar-lg">${escapeHtml(getInitials(user.name))}</div>
+              <h2>${escapeHtml(user.name)}</h2>
+              <p style="color:var(--text-secondary);font-size:0.9rem">${escapeHtml(user.major || 'Student')}</p>
+              <p style="color:var(--text-muted);font-size:0.84rem;margin-bottom:1rem">${escapeHtml(user.university || 'University')} &bull; Class of ${escapeHtml(user.graduationYear || '2027')}</p>
+
+              <div style="text-align:left;padding:0.85rem;border-radius:var(--radius-md);background:var(--bg-subtle);margin-bottom:1rem">
+                <div style="display:flex;justify-content:space-between;font-size:0.84rem;font-weight:600">
+                  <span>Profile Strength</span><span>${strength}%</span>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${strength}%"></div></div>
+              </div>
+
+              <div style="text-align:left;padding:0.85rem;border-radius:var(--radius-md);background:var(--bg-subtle)">
+                <div style="font-size:0.84rem;font-weight:700;margin-bottom:0.4rem">Resume Document</div>
+                <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:0.7rem;word-break:break-word">
+                  📄 ${escapeHtml(user.resumeName || 'No resume uploaded')}
+                </div>
+                <label class="btn btn-primary btn-sm" style="width:100%">
+                  ${user.resumeName ? 'Replace Resume' : 'Upload Resume (PDF/DOC)'}
+                  <input type="file" id="profile-resume-file" accept=".pdf,.doc,.docx" style="display:none" />
+                </label>
+              </div>
+            </aside>
+
+            <form id="profile-form" class="card">
+              <h2 style="margin-bottom:1.15rem">Edit Personal &amp; Academic Details</h2>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Full Name</label>
+                  <input type="text" name="name" class="form-control" value="${escapeHtml(user.name)}" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email</label>
+                  <input type="email" class="form-control" value="${escapeHtml(user.email)}" disabled />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Phone Number</label>
+                  <input type="tel" name="phone" class="form-control" value="${escapeHtml(user.phone || '')}" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Location</label>
+                  <input type="text" name="location" class="form-control" value="${escapeHtml(user.location || '')}" placeholder="Austin, TX" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">University</label>
+                  <input type="text" name="university" class="form-control" value="${escapeHtml(user.university || '')}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Major / Program</label>
+                  <input type="text" name="major" class="form-control" value="${escapeHtml(user.major || '')}" />
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Graduation Year</label>
+                  <select name="graduationYear" class="form-control">
+                    ${['2026', '2027', '2028', '2029', '2030'].map((y) => `<option value="${y}" ${user.graduationYear === y ? 'selected' : ''}>${y}</option>`).join('')}
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">GPA</label>
+                  <input type="text" name="gpa" class="form-control" value="${escapeHtml(user.gpa || '')}" placeholder="3.8" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bio</label>
+                <textarea name="bio" class="form-control" rows="3">${escapeHtml(user.bio || '')}</textarea>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Portfolio / GitHub URL</label>
+                  <input type="url" name="portfolioUrl" class="form-control" value="${escapeHtml(user.portfolioUrl || '')}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">LinkedIn URL</label>
+                  <input type="url" name="linkedinUrl" class="form-control" value="${escapeHtml(user.linkedinUrl || '')}" />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Skills</label>
+                <div style="display:flex;gap:0.5rem">
+                  <input type="text" id="new-skill-input" class="form-control" placeholder="Add a skill (e.g. React, Python)" />
+                  <button type="button" class="btn btn-secondary" data-action="add-skill">+ Add</button>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.6rem">
+                  ${(user.skills || []).map((s) => `
+                    <span class="skill-tag-removable">${escapeHtml(s)} <button type="button" data-action="remove-skill" data-skill="${escapeHtml(s)}">×</button></span>
+                  `).join('')}
+                </div>
+              </div>
+              <div style="display:flex;justify-content:flex-end">
+                <button type="submit" class="btn btn-primary btn-lg">Save Profile</button>
+              </div>
+            </form>
+          </div>
+        `;
+      }
+
+      function renderAdminDashboard() {
+        const students = db.users.filter((u) => u.role === 'student');
+        const activeJobsCount = db.jobs.filter((j) => j.isActive).length;
+        const activeStudentsCount = students.filter((s) => s.isActive).length;
+        const pendingAppsCount = db.applications.filter((a) => a.status === 'Pending').length;
+        const q = ui.adminSearch.trim().toLowerCase();
+
+        const filteredJobs = db.jobs.filter((j) => !q || j.title.toLowerCase().includes(q) || j.company.toLowerCase().includes(q));
+        const filteredStudents = students.filter((s) => !q || s.name.toLowerCase().includes(q) || s.email.toLowerCase().includes(q));
+        const filteredApps = db.applications.filter((a) => {
+          if (!q) return true;
+          const st = db.users.find((u) => u.id === a.studentId);
+          const jb = db.jobs.find((j) => j.id === a.jobId);
+          return (st?.name.toLowerCase().includes(q) || jb?.title.toLowerCase().includes(q));
+        });
+
+        return `
+          <div class="page-header">
+            <div class="container" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem">
+              <div>
+                <h1>Admin Management Dashboard</h1>
+                <p>Manage job postings, registered students, and candidate applications.</p>
+              </div>
+              <div style="display:flex;gap:0.65rem">
+                <button type="button" class="btn btn-secondary btn-sm" data-action="reset-demo">Reset Demo Data</button>
+                <button type="button" class="btn btn-primary" data-action="open-job-modal">+ Add New Job</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="container dashboard-wrap">
+            <div class="stats-grid">
+              <div class="card stat-card"><div class="stat-icon" style="background:var(--primary-light);color:var(--primary)">💼</div><div><div class="stat-value">${activeJobsCount} / ${db.jobs.length}</div><div class="stat-label">Active / Total Jobs</div></div></div>
+              <div class="card stat-card"><div class="stat-icon" style="background:var(--secondary-light);color:var(--secondary)">🎓</div><div><div class="stat-value">${activeStudentsCount} / ${students.length}</div><div class="stat-label">Active Students</div></div></div>
+              <div class="card stat-card"><div class="stat-icon" style="background:var(--success-bg);color:var(--success)">📋</div><div><div class="stat-value">${db.applications.length}</div><div class="stat-label">Total Applications</div></div></div>
+              <div class="card stat-card"><div class="stat-icon" style="background:var(--warning-bg);color:var(--warning)">⏳</div><div><div class="stat-value">${pendingAppsCount}</div><div class="stat-label">Pending Review</div></div></div>
+            </div>
+
+            <div class="tabs-bar">
+              <button type="button" class="tab-btn ${ui.adminTab === 'jobs' ? 'active' : ''}" data-action="admin-tab" data-tab="jobs">Job Postings (${db.jobs.length})</button>
+              <button type="button" class="tab-btn ${ui.adminTab === 'students' ? 'active' : ''}" data-action="admin-tab" data-tab="students">Students (${students.length})</button>
+              <button type="button" class="tab-btn ${ui.adminTab === 'applications' ? 'active' : ''}" data-action="admin-tab" data-tab="applications">Applications (${db.applications.length})</button>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1.1rem;flex-wrap:wrap">
+              <input type="text" id="admin-search-input" class="form-control" style="max-width:400px" placeholder="Search ${ui.adminTab}..." value="${escapeHtml(ui.adminSearch)}" />
+            </div>
+
+            ${ui.adminTab === 'jobs' ? `
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead><tr><th>Job &amp; Company</th><th>Type &amp; Category</th><th>Location</th><th>Applicants</th><th>Status</th><th>Actions</th></tr></thead>
+                  <tbody>
+                    ${filteredJobs.map((j) => {
+                      const count = db.applications.filter((a) => a.jobId === j.id).length;
+                      return `
+                        <tr>
+                          <td><strong>${escapeHtml(j.title)}</strong><div style="font-size:0.82rem;color:var(--text-secondary)">${escapeHtml(j.company)} &bull; ${escapeHtml(j.salary)}</div></td>
+                          <td><span class="badge badge-primary">${escapeHtml(j.jobType)}</span> <span class="badge badge-neutral">${escapeHtml(j.category)}</span></td>
+                          <td>${escapeHtml(j.location)}</td>
+                          <td><strong>${count}</strong></td>
+                          <td><span class="badge ${j.isActive ? 'badge-success' : 'badge-danger'}">${j.isActive ? 'Active' : 'Closed'}</span></td>
+                          <td>
+                            <div style="display:flex;gap:0.4rem">
+                              <button type="button" class="btn btn-secondary btn-sm" data-action="edit-job" data-id="${j.id}">Edit</button>
+                              <button type="button" class="btn btn-danger btn-sm" data-action="delete-job" data-id="${j.id}">Delete</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+
+            ${ui.adminTab === 'students' ? `
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead><tr><th>Student</th><th>University &amp; Major</th><th>Phone</th><th>Applications</th><th>Status</th><th>Manage</th></tr></thead>
+                  <tbody>
+                    ${filteredStudents.map((s) => {
+                      const count = db.applications.filter((a) => a.studentId === s.id).length;
+                      return `
+                        <tr>
+                          <td><strong>${escapeHtml(s.name)}</strong><div style="font-size:0.82rem;color:var(--text-secondary)">${escapeHtml(s.email)}</div></td>
+                          <td><div>${escapeHtml(s.university || '-')}</div><div style="font-size:0.82rem;color:var(--text-secondary)">${escapeHtml(s.major || '-')}</div></td>
+                          <td>${escapeHtml(s.phone || '-')}</td>
+                          <td><strong>${count}</strong></td>
+                          <td><span class="badge ${s.isActive ? 'badge-success' : 'badge-danger'}">${s.isActive ? 'Active' : 'Suspended'}</span></td>
+                          <td>
+                            <div style="display:flex;gap:0.4rem">
+                              <button type="button" class="btn btn-secondary btn-sm" data-action="toggle-student" data-id="${s.id}">${s.isActive ? 'Suspend' : 'Activate'}</button>
+                              <button type="button" class="btn btn-danger btn-sm" data-action="delete-student" data-id="${s.id}">Delete</button>
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+
+            ${ui.adminTab === 'applications' ? `
+              <div class="table-wrapper">
+                <table class="data-table">
+                  <thead><tr><th>Applicant</th><th>Applied Job</th><th>Cover Note</th><th>Resume</th><th>Status</th></tr></thead>
+                  <tbody>
+                    ${filteredApps.map((app) => {
+                      const st = db.users.find((u) => u.id === app.studentId);
+                      const jb = db.jobs.find((j) => j.id === app.jobId);
+                      return `
+                        <tr>
+                          <td><strong>${escapeHtml(st?.name || 'Student')}</strong><div style="font-size:0.82rem;color:var(--text-secondary)">${escapeHtml(st?.email || '')}</div></td>
+                          <td><strong>${escapeHtml(jb?.title || 'Job')}</strong><div style="font-size:0.82rem;color:var(--text-secondary)">${escapeHtml(jb?.company || '')}</div></td>
+                          <td style="max-width:250px;font-size:0.84rem;color:var(--text-secondary)">${escapeHtml(app.coverLetter)}</td>
+                          <td><span class="badge badge-neutral">${escapeHtml(app.resumeName)}</span></td>
+                          <td>
+                            <select class="form-control" style="width:auto;padding:0.38rem 0.7rem;font-size:0.85rem" data-action="app-status" data-id="${app.id}">
+                              ${['Pending', 'Accepted', 'Rejected'].map((stOpt) => `<option value="${stOpt}" ${app.status === stOpt ? 'selected' : ''}>${stOpt}</option>`).join('')}
+                            </select>
+                          </td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }
+
+      function renderFooter() {
+        return `
+          <footer class="footer">
+            <div class="container">
+              <div class="footer-grid">
+                <div>
+                  <div style="display:flex;align-items:center;gap:0.6rem;color:#fff;font-weight:800;font-size:1.15rem;margin-bottom:0.65rem">
+                    <span class="brand-logo">CH</span> CampusHire
+                  </div>
+                  <p style="font-size:0.88rem;color:#94a3b8;max-width:300px">
+                    Complete Student Job &amp; Internship Portal connecting students and university career administrators.
+                  </p>
+                </div>
+                <div>
+                  <h4>Students</h4>
+                  <div class="footer-links">
+                    <button type="button" data-nav="jobs">Available Jobs</button>
+                    <button type="button" data-nav="register">Student Register</button>
+                    <button type="button" data-nav="dashboard">Student Dashboard</button>
+                    <button type="button" data-nav="profile">My Profile</button>
+                  </div>
+                </div>
+                <div>
+                  <h4>Explore</h4>
+                  <div class="footer-links">
+                    <button type="button" data-nav="home" data-scroll="about">About Us</button>
+                    <button type="button" data-nav="home" data-scroll="jobs-preview">Featured Jobs</button>
+                    <button type="button" data-nav="home" data-scroll="contact">Contact Support</button>
+                  </div>
+                </div>
+                <div>
+                  <h4>Admin</h4>
+                  <div class="footer-links">
+                    <button type="button" data-nav="login">Admin Login</button>
+                    <button type="button" data-nav="admin">Admin Dashboard</button>
+                  </div>
+                </div>
+              </div>
+              <div class="footer-bottom">
+                <span>&copy; ${new Date().getFullYear()} CampusHire Student Job Portal.</span>
+                <span>Self-Contained Single-File Edition</span>
+              </div>
+            </div>
+          </footer>
+        `;
+      }
+
+      function openApplyModal(jobId) {
+        const user = getCurrentUser();
+        if (!user) {
+          showToast('Please log in as a student to apply.', 'error');
+          navigate('login');
+          return;
+        }
+        if (user.role !== 'student') {
+          showToast('Administrators cannot apply to student jobs.', 'error');
+          return;
+        }
+        const job = db.jobs.find((j) => j.id === jobId);
+        if (!job) return;
+
+        const modalRoot = document.getElementById('modal-root');
+        modalRoot.innerHTML = `
+          <div class="modal-backdrop">
+            <div class="modal-panel">
+              <div class="modal-header">
+                <div>
+                  <h2 style="font-size:1.2rem">Apply for ${escapeHtml(job.title)}</h2>
+                  <p style="font-size:0.86rem;color:var(--text-secondary)">${escapeHtml(job.company)} &bull; ${escapeHtml(job.location)}</p>
+                </div>
+                <button type="button" class="btn btn-ghost btn-sm" id="close-modal-btn">✕</button>
+              </div>
+              <div id="apply-modal-error"></div>
+              <form id="apply-modal-form">
+                <div class="form-grid-2">
+                  <div class="form-group"><label class="form-label">Name</label><input class="form-control" value="${escapeHtml(user.name)}" disabled /></div>
+                  <div class="form-group"><label class="form-label">Email</label><input class="form-control" value="${escapeHtml(user.email)}" disabled /></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Resume (PDF, DOC, DOCX)</label>
+                  <div style="display:flex;align-items:center;gap:0.75rem;padding:0.7rem;border:1px dashed var(--border-strong);border-radius:var(--radius-md);background:var(--bg-subtle)">
+                    <span id="apply-resume-label" style="flex:1;font-size:0.86rem">${escapeHtml(user.resumeName || 'No resume uploaded — please choose a file')}</span>
+                    <label class="btn btn-secondary btn-sm" style="margin:0">
+                      Upload
+                      <input type="file" id="apply-resume-input" accept=".pdf,.doc,.docx" style="display:none" />
+                    </label>
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Cover Letter</label>
+                  <textarea id="apply-cover-letter" class="form-control" rows="4" placeholder="Why are you a great fit for this role?" required></textarea>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:0.65rem">
+                  <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+                  <button type="submit" class="btn btn-primary">Submit Application</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+
+        let selectedResumeName = user.resumeName || '';
+        document.getElementById('close-modal-btn').onclick = () => (modalRoot.innerHTML = '');
+        document.getElementById('cancel-modal-btn').onclick = () => (modalRoot.innerHTML = '');
+        document.getElementById('apply-resume-input').onchange = (e) => {
+          const f = e.target.files && e.target.files[0];
+          if (f) {
+            selectedResumeName = f.name;
+            document.getElementById('apply-resume-label').textContent = 'Selected: ' + f.name;
+          }
+        };
+        document.getElementById('apply-modal-form').onsubmit = (e) => {
+          e.preventDefault();
+          const letter = document.getElementById('apply-cover-letter').value.trim();
+          const errBox = document.getElementById('apply-modal-error');
+          if (!selectedResumeName) {
+            errBox.innerHTML = '<div class="form-error">Please upload a resume file.</div>';
+            return;
+          }
+          if (letter.length < 20) {
+            errBox.innerHTML = '<div class="form-error">Cover letter must be at least 20 characters.</div>';
+            return;
+          }
+          if (db.applications.some((a) => a.jobId === job.id && a.studentId === user.id)) {
+            errBox.innerHTML = '<div class="form-error">You have already applied for this job.</div>';
+            return;
+          }
+          if (!user.resumeName) user.resumeName = selectedResumeName;
+          const nextId = db.applications.reduce((m, a) => Math.max(m, a.id), 0) + 1;
+          db.applications.unshift({
+            id: nextId,
+            jobId: job.id,
+            studentId: user.id,
+            coverLetter: letter,
+            resumeName: selectedResumeName,
+            status: 'Pending',
+            appliedAt: new Date().toISOString().split('T')[0],
+          });
+          saveState();
+          modalRoot.innerHTML = '';
+          showToast('Application submitted successfully!');
+          render();
+        };
+      }
+
+      function openJobModal(editingJob = null) {
+        const modalRoot = document.getElementById('modal-root');
+        const j = editingJob || {
+          title: '', company: '', location: '', workMode: 'Remote', jobType: 'Internship',
+          category: 'Engineering', salary: '', deadline: '2027-02-28',
+          skills: [], description: '', responsibilities: [], requirements: [], isActive: true,
+        };
+
+        modalRoot.innerHTML = `
+          <div class="modal-backdrop">
+            <div class="modal-panel" style="max-width:660px">
+              <div class="modal-header">
+                <h2>${editingJob ? 'Edit Job Details' : 'Add New Job Opportunity'}</h2>
+                <button type="button" class="btn btn-ghost btn-sm" id="close-job-modal">✕</button>
+              </div>
+              <form id="admin-job-form">
+                <div class="form-grid-2">
+                  <div class="form-group"><label class="form-label">Job Title</label><input name="title" class="form-control" value="${escapeHtml(j.title)}" required /></div>
+                  <div class="form-group"><label class="form-label">Company</label><input name="company" class="form-control" value="${escapeHtml(j.company)}" required /></div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group"><label class="form-label">Location</label><input name="location" class="form-control" value="${escapeHtml(j.location)}" required /></div>
+                  <div class="form-group"><label class="form-label">Salary</label><input name="salary" class="form-control" value="${escapeHtml(j.salary)}" required /></div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Job Type</label>
+                    <select name="jobType" class="form-control">
+                      ${['Internship', 'Part-Time', 'Full-Time'].map((t) => `<option value="${t}" ${j.jobType === t ? 'selected' : ''}>${t}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label">Work Mode</label>
+                    <select name="workMode" class="form-control">
+                      ${['Remote', 'Hybrid', 'On-Site'].map((m) => `<option value="${m}" ${j.workMode === m ? 'selected' : ''}>${m}</option>`).join('')}
+                    </select>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group">
+                    <label class="form-label">Category</label>
+                    <select name="category" class="form-control">
+                      ${['Engineering', 'Design', 'Data & AI', 'IT & Support', 'Marketing'].map((c) => `<option value="${c}" ${j.category === c ? 'selected' : ''}>${c}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="form-group"><label class="form-label">Deadline</label><input type="date" name="deadline" class="form-control" value="${escapeHtml(j.deadline)}" /></div>
+                </div>
+                <div class="form-grid-2">
+                  <div class="form-group"><label class="form-label">Skills (comma-separated)</label><input name="skills" class="form-control" value="${escapeHtml((j.skills || []).join(', '))}" /></div>
+                  <div class="form-group">
+                    <label class="form-label">Status</label>
+                    <select name="isActive" class="form-control">
+                      <option value="true" ${j.isActive ? 'selected' : ''}>Active</option>
+                      <option value="false" ${!j.isActive ? 'selected' : ''}>Closed</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-group"><label class="form-label">Description</label><textarea name="description" class="form-control" rows="3" required>${escapeHtml(j.description)}</textarea></div>
+                <div class="form-grid-2">
+                  <div class="form-group"><label class="form-label">Responsibilities (one per line)</label><textarea name="responsibilities" class="form-control" rows="3">${escapeHtml((j.responsibilities || []).join('\n'))}</textarea></div>
+                  <div class="form-group"><label class="form-label">Requirements (one per line)</label><textarea name="requirements" class="form-control" rows="3">${escapeHtml((j.requirements || []).join('\n'))}</textarea></div>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:0.65rem">
+                  <button type="button" class="btn btn-secondary" id="cancel-job-modal">Cancel</button>
+                  <button type="submit" class="btn btn-primary">${editingJob ? 'Update Job' : 'Publish Job'}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('close-job-modal').onclick = () => (modalRoot.innerHTML = '');
+        document.getElementById('cancel-job-modal').onclick = () => (modalRoot.innerHTML = '');
+        document.getElementById('admin-job-form').onsubmit = (e) => {
+          e.preventDefault();
+          const fd = new FormData(e.target);
+          const payload = {
+            title: fd.get('title').trim(),
+            company: fd.get('company').trim(),
+            location: fd.get('location').trim(),
+            salary: fd.get('salary').trim(),
+            jobType: fd.get('jobType'),
+            workMode: fd.get('workMode'),
+            category: fd.get('category'),
+            deadline: fd.get('deadline'),
+            experienceLevel: 'Student / Beginner',
+            skills: fd.get('skills').split(',').map((s) => s.trim()).filter(Boolean),
+            description: fd.get('description').trim(),
+            responsibilities: fd.get('responsibilities').split('\n').map((s) => s.trim()).filter(Boolean),
+            requirements: fd.get('requirements').split('\n').map((s) => s.trim()).filter(Boolean),
+            isActive: fd.get('isActive') === 'true',
+          };
+          if (editingJob) {
+            Object.assign(editingJob, payload);
+            showToast('Job updated successfully.');
+          } else {
+            const nextId = db.jobs.reduce((m, item) => Math.max(m, item.id), 0) + 1;
+            db.jobs.unshift({ id: nextId, ...payload });
+            showToast('New job published!');
+          }
+          saveState();
+          modalRoot.innerHTML = '';
+          render();
+        };
+      }
+
+      function render() {
+        let pageHtml = '';
+        if (ui.page === 'home') pageHtml = renderHome();
+        else if (ui.page === 'login') pageHtml = renderLogin();
+        else if (ui.page === 'register') pageHtml = renderRegister();
+        else if (ui.page === 'jobs') pageHtml = renderJobsPage();
+        else if (ui.page === 'job-details') pageHtml = renderJobDetails();
+        else if (ui.page === 'dashboard') pageHtml = renderStudentDashboard();
+        else if (ui.page === 'profile') pageHtml = renderStudentProfile();
+        else if (ui.page === 'admin') pageHtml = renderAdminDashboard();
+
+        document.getElementById('app').innerHTML = `
+          ${renderNavbar()}
+          <main class="main-content">${pageHtml}</main>
+          ${renderFooter()}
+        `;
+
+        bindEvents();
+      }
+
+      function bindEvents() {
+        // Navigation buttons
+        document.querySelectorAll('[data-nav]').forEach((el) => {
+          el.addEventListener('click', () => {
+            navigate(el.getAttribute('data-nav'), {
+              scrollTo: el.getAttribute('data-scroll') || undefined,
+            });
+          });
+        });
+
+        // View job details
+        document.querySelectorAll('[data-action="view-job"]').forEach((el) => {
+          el.addEventListener('click', () => {
+            navigate('job-details', { jobId: Number(el.getAttribute('data-id')) });
+          });
+        });
+
+        // Action delegates
+        document.querySelectorAll('[data-action]').forEach((el) => {
+          const action = el.getAttribute('data-action');
+          if (action === 'view-job') return;
+          if (action === 'app-status') {
+            el.addEventListener('change', () => {
+              const app = db.applications.find((a) => a.id === Number(el.getAttribute('data-id')));
+              if (app) {
+                app.status = el.value;
+                saveState();
+                showToast(`Application marked as ${el.value}.`);
+                render();
+              }
+            });
+            return;
+          }
+          el.addEventListener('click', () => {
+            const id = Number(el.getAttribute('data-id'));
+            if (action === 'toggle-menu') {
+              ui.mobileMenuOpen = !ui.mobileMenuOpen;
+              render();
+            } else if (action === 'logout') {
+              db.currentUserId = null;
+              saveState();
+              showToast('Logged out successfully.');
+              navigate('home');
+            } else if (action === 'login-tab') {
+              ui.loginTab = el.getAttribute('data-tab');
+              ui.authError = '';
+              render();
+            } else if (action === 'demo-student') {
+              const st = db.users.find((u) => u.email === 'student@campushire.edu');
+              if (st) {
+                db.currentUserId = st.id;
+                saveState();
+                showToast(`Welcome back, ${st.name}!`);
+                navigate('dashboard');
+              }
+            } else if (action === 'demo-admin') {
+              const ad = db.users.find((u) => u.email === 'admin@campushire.edu');
+              if (ad) {
+                db.currentUserId = ad.id;
+                saveState();
+                showToast(`Signed in as Administrator.`);
+                navigate('admin');
+              }
+            } else if (action === 'reset-filters') {
+              ui.jobSearch = '';
+              ui.locationFilter = '';
+              ui.categoryFilter = 'All';
+              ui.typeFilter = 'All';
+              ui.modeFilter = 'All';
+              render();
+            } else if (action === 'open-apply') {
+              openApplyModal(id);
+            } else if (action === 'withdraw-app') {
+              db.applications = db.applications.filter((a) => a.id !== id);
+              saveState();
+              showToast('Application withdrawn.');
+              render();
+            } else if (action === 'add-skill') {
+              const input = document.getElementById('new-skill-input');
+              const val = input.value.trim();
+              const user = getCurrentUser();
+              if (val && user) {
+                user.skills = user.skills || [];
+                if (!user.skills.includes(val)) user.skills.push(val);
+                saveState();
+                render();
+              }
+            } else if (action === 'remove-skill') {
+              const skill = el.getAttribute('data-skill');
+              const user = getCurrentUser();
+              if (user) {
+                user.skills = (user.skills || []).filter((s) => s !== skill);
+                saveState();
+                render();
+              }
+            } else if (action === 'admin-tab') {
+              ui.adminTab = el.getAttribute('data-tab');
+              ui.adminSearch = '';
+              render();
+            } else if (action === 'open-job-modal') {
+              openJobModal(null);
+            } else if (action === 'edit-job') {
+              const job = db.jobs.find((j) => j.id === id);
+              if (job) openJobModal(job);
+            } else if (action === 'delete-job') {
+              db.jobs = db.jobs.filter((j) => j.id !== id);
+              db.applications = db.applications.filter((a) => a.jobId !== id);
+              saveState();
+              showToast('Job posting deleted.');
+              render();
+            } else if (action === 'toggle-student') {
+              const st = db.users.find((u) => u.id === id);
+              if (st) {
+                st.isActive = !st.isActive;
+                saveState();
+                showToast(`Student ${st.isActive ? 'activated' : 'suspended'}.`);
+                render();
+              }
+            } else if (action === 'delete-student') {
+              db.users = db.users.filter((u) => u.id !== id);
+              db.applications = db.applications.filter((a) => a.studentId !== id);
+              saveState();
+              showToast('Student account deleted.');
+              render();
+            } else if (action === 'reset-demo') {
+              db = JSON.parse(JSON.stringify(DEFAULT_DATA));
+              db.currentUserId = 1; // keep admin logged in
+              saveState();
+              showToast('Demo data restored.');
+              render();
+            }
+          });
+        });
+
+        // Hero search
+        const heroForm = document.getElementById('hero-search-form');
+        if (heroForm) {
+          heroForm.onsubmit = (e) => {
+            e.preventDefault();
+            const val = document.getElementById('hero-search-input').value;
+            navigate('jobs', { search: val });
+          };
+        }
+
+        // Contact form
+        const contactForm = document.getElementById('contact-form');
+        if (contactForm) {
+          contactForm.onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(contactForm);
+            ui.contactNotice = {
+              type: 'success',
+              text: `Thank you, ${fd.get('name')}! Your message has been sent to CampusHire Support.`,
+            };
+            showToast('Inquiry sent!');
+            render();
+          };
+        }
+
+        // Login form
+        const loginForm = document.getElementById('login-form');
+        if (loginForm) {
+          loginForm.onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(loginForm);
+            const email = fd.get('email').trim().toLowerCase();
+            const password = fd.get('password');
+            const found = db.users.find(
+              (u) => u.email.toLowerCase() === email && u.role === ui.loginTab
+            );
+            if (!found || found.passwordHash !== hashPassword(password)) {
+              ui.authError = `Invalid ${ui.loginTab} email or password.`;
+              render();
+              return;
+            }
+            if (!found.isActive) {
+              ui.authError = 'Your account has been suspended by an administrator.';
+              render();
+              return;
+            }
+            db.currentUserId = found.id;
+            saveState();
+            showToast(`Welcome back, ${found.name}!`);
+            navigate(found.role === 'admin' ? 'admin' : 'dashboard');
+          };
+        }
+
+        // Register form
+        const registerForm = document.getElementById('register-form');
+        if (registerForm) {
+          registerForm.onsubmit = (e) => {
+            e.preventDefault();
+            const fd = new FormData(registerForm);
+            const name = fd.get('name').trim();
+            const email = fd.get('email').trim().toLowerCase();
+            const phone = fd.get('phone').trim();
+            const password = fd.get('password');
+            const confirm = fd.get('confirmPassword');
+
+            if (password.length < 6) {
+              ui.authError = 'Password must be at least 6 characters.';
+              render();
+              return;
+            }
+            if (password !== confirm) {
+              ui.authError = 'Passwords do not match.';
+              render();
+              return;
+            }
+            if (db.users.some((u) => u.email.toLowerCase() === email)) {
+              ui.authError = 'An account with this email already exists.';
+              render();
+              return;
+            }
+
+            const nextId = db.users.reduce((m, u) => Math.max(m, u.id), 0) + 1;
+            const newStudent = {
+              id: nextId,
+              name,
+              email,
+              phone,
+              passwordHash: hashPassword(password),
+              role: 'student',
+              isActive: true,
+              university: fd.get('university').trim() || 'State Tech University',
+              major: fd.get('major').trim() || 'Computer Science',
+              graduationYear: fd.get('graduationYear') || '2027',
+              gpa: '',
+              location: '',
+              bio: '',
+              skills: [],
+              portfolioUrl: '',
+              linkedinUrl: '',
+              resumeName: '',
+              createdAt: new Date().toISOString().split('T')[0],
+            };
+            db.users.push(newStudent);
+            db.currentUserId = newStudent.id;
+            saveState();
+            showToast('Registration successful! Welcome to CampusHire.');
+            navigate('dashboard');
+          };
+        }
+
+        // Jobs page filters (preserve input focus cleanly)
+        const jobsSearch = document.getElementById('jobs-search-input');
+        if (jobsSearch) {
+          jobsSearch.oninput = (e) => {
+            ui.jobSearch = e.target.value;
+            const pos = e.target.selectionStart;
+            render();
+            const el = document.getElementById('jobs-search-input');
+            if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+          };
+        }
+        const locInput = document.getElementById('filter-location');
+        if (locInput) {
+          locInput.oninput = (e) => {
+            ui.locationFilter = e.target.value;
+            const pos = e.target.selectionStart;
+            render();
+            const el = document.getElementById('filter-location');
+            if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+          };
+        }
+        const catSel = document.getElementById('filter-category');
+        if (catSel) catSel.onchange = (e) => { ui.categoryFilter = e.target.value; render(); };
+        const typeSel = document.getElementById('filter-type');
+        if (typeSel) typeSel.onchange = (e) => { ui.typeFilter = e.target.value; render(); };
+        const modeSel = document.getElementById('filter-mode');
+        if (modeSel) modeSel.onchange = (e) => { ui.modeFilter = e.target.value; render(); };
+
+        // Admin search
+        const adminSearch = document.getElementById('admin-search-input');
+        if (adminSearch) {
+          adminSearch.oninput = (e) => {
+            ui.adminSearch = e.target.value;
+            const pos = e.target.selectionStart;
+            render();
+            const el = document.getElementById('admin-search-input');
+            if (el) { el.focus(); el.setSelectionRange(pos, pos); }
+          };
+        }
+
+        // Profile form & resume upload
+        const profileForm = document.getElementById('profile-form');
+        if (profileForm) {
+          profileForm.onsubmit = (e) => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            const fd = new FormData(profileForm);
+            user.name = fd.get('name').trim();
+            user.phone = fd.get('phone').trim();
+            user.location = fd.get('location').trim();
+            user.university = fd.get('university').trim();
+            user.major = fd.get('major').trim();
+            user.graduationYear = fd.get('graduationYear');
+            user.gpa = fd.get('gpa').trim();
+            user.bio = fd.get('bio').trim();
+            user.portfolioUrl = fd.get('portfolioUrl').trim();
+            user.linkedinUrl = fd.get('linkedinUrl').trim();
+            saveState();
+            showToast('Profile saved successfully!');
+            render();
+          };
+        }
+        const profileResumeInput = document.getElementById('profile-resume-file');
+        if (profileResumeInput) {
+          profileResumeInput.onchange = (e) => {
+            const file = e.target.files && e.target.files[0];
+            const user = getCurrentUser();
+            if (file && user) {
+              user.resumeName = file.name;
+              saveState();
+              showToast('Resume uploaded: ' + file.name);
+              render();
+            }
+          };
+        }
+        const skillInput = document.getElementById('new-skill-input');
+        if (skillInput) {
+          skillInput.onkeydown = (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const val = skillInput.value.trim();
+              const user = getCurrentUser();
+              if (val && user) {
+                user.skills = user.skills || [];
+                if (!user.skills.includes(val)) user.skills.push(val);
+                saveState();
+                render();
+              }
+            }
+          };
+        }
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>
